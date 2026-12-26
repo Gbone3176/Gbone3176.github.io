@@ -1,0 +1,153 @@
+{% assign zh = false %}{% if page.lang == 'zh-CN' %}{% assign zh = true %}{% endif %}
+{% assign home = '/' %}{% if zh %}{% assign home = '/zh/' %}{% endif %}
+<!doctype html>
+<html lang="{{ page.lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page.title }} · {% if zh %}复旦大学{% else %}Fudan University{% endif %}</title>
+  <link rel="stylesheet" href="/assets/css/profile.css">
+  <link rel="icon" href="/images/pig.png">
+  <link rel="alternate" hreflang="en" href="{{ '/' | absolute_url }}">
+  <link rel="alternate" hreflang="zh-CN" href="{{ '/zh/' | absolute_url }}">
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a href="{{ home }}" class="brand"><img src="/images/pig.png" width="46" height="46" alt="">Bowen Guo</a>
+    <nav>
+      <a href="{{ home }}#about">{% if zh %}关于我{% else %}About{% endif %}</a>
+      <a href="{{ home }}#experience">{% if zh %}经历{% else %}Experience{% endif %}</a>
+      <a href="{{ home }}#honors">{% if zh %}荣誉{% else %}Honor{% endif %}</a>
+      <a href="{{ home }}#publications">{% if zh %}论文{% else %}Publications{% endif %}</a>
+    </nav>
+    <a class="language" href="{% if zh %}/{% else %}/zh/{% if page.papers_only %}#publications{% endif %}{% endif %}">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg>
+      {% if zh %}English{% else %}中文{% endif %}
+    </a>
+  </div>
+</header>
+<main class="wrap">
+{% unless page.papers_only %}
+  <section id="about">
+    <img class="portrait" src="/images/bowen.jpg" width="1266" height="1686" alt="{% if zh %}郭博文在海边{% else %}Bowen Guo by the sea{% endif %}">
+    <div class="intro">
+      <h1>{% if zh %}郭博文 <small>Bowen Guo</small>{% else %}Bowen Guo <small lang="zh-CN">郭博文</small>{% endif %}</h1>
+      {% if zh %}
+      <p>我是<a href="https://www.fudan.edu.cn/">复旦大学</a>生物医学工程与技术创新学院的博士研究生，研究方向为医学影像与人工智能。</p>
+      <p>我主要关注医学大语言模型（LLM）和视觉语言模型（VLM），尤其对医学影像与临床文本的联合理解和多模态推理感兴趣。</p>
+      {% else %}
+      <p>I’m a PhD student in the College of Biomedical Engineering at <a href="https://www.fudan.edu.cn/en/">Fudan University</a>, where I study medical imaging and artificial intelligence.</p>
+      <p>My research interests center on large language models (LLMs) and vision-language models (VLMs) in medicine. I’m particularly interested in how these models interpret and reason across medical images and clinical text.</p>
+      {% endif %}
+      <button type="button" id="email">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3 6 9 7 9-7"/></svg>
+        {% if zh %}查看邮箱{% else %}Show email{% endif %}
+      </button>
+    </div>
+  </section>
+  <section id="experience">
+    <h2>{% if zh %}教育经历{% else %}Education{% endif %}</h2>
+    <article class="entry">
+      <img src="/images/fudan.svg" alt="">
+      <div>
+        <h3><a href="https://www.fudan.edu.cn/">{% if zh %}复旦大学{% else %}Fudan University{% endif %}</a></h3>
+        <p>{% if zh %}医学影像与人工智能 · 博士研究生{% else %}PhD student in Medical Imaging and Artificial Intelligence{% endif %}</p>
+        <p class="muted">{% if zh %}生物医学工程与技术创新学院{% else %}College of Biomedical Engineering{% endif %}</p>
+      </div>
+      <time>{% if zh %}2025 年 9 月至今{% else %}Sep 2025 – Present{% endif %}</time>
+    </article>
+    <div class="degree">
+      <span>{% if zh %}复旦大学 · 电子信息科学与技术学士{% else %}BSc in Electronic Information Science and Technology, Fudan University{% endif %}</span>
+      <time>2021 – 2025</time>
+    </div>
+  </section>
+  <section>
+    <h2>{% if zh %}实习经历{% else %}Internship{% endif %}</h2>
+    <article class="entry">
+      <span class="lab-logo" aria-hidden="true"></span>
+      <div>
+        <h3><a href="https://www.shlab.org.cn/">{% if zh %}上海人工智能实验室{% else %}Shanghai AI Laboratory{% endif %}</a></h3>
+        <p>{% if zh %}智慧体育团队 · Python 开发实习生{% else %}Python Developer Intern, Smart Sports Team{% endif %}</p>
+        <p class="muted">{% if zh %}参与体育数据管理系统的后端开发，负责数据采集与预处理。{% else %}I built tools to collect and clean sports data and helped develop the team’s backend in Flask.{% endif %}</p>
+      </div>
+      <time>{% if zh %}2024 年 9 月至 12 月{% else %}Sep – Dec 2024{% endif %}</time>
+    </article>
+  </section>
+  <section id="honors">
+    <h2>{% if zh %}个人荣誉{% else %}Honor{% endif %}</h2>
+    <ul>
+      <li><span>{% if zh %}复旦大学王威琪院士绥威奖学金{% else %}Academician Weiqi Wang Suiwei Scholarship, Fudan University{% endif %} <a href="https://mp.weixin.qq.com/s/eCxYmJK7N22MrMPu7AmxGA">{% if zh %}奖项介绍{% else %}About the award{% endif %} ↗</a></span> <time>2026</time></li>
+      <li><span>{% if zh %}复旦大学研究生小米奖学金{% else %}Xiaomi Graduate Scholarship, Fudan University{% endif %}</span> <time>2025</time></li>
+      <li><span>{% if zh %}复旦大学卓越博士生计划{% else %}Fudan University Outstanding Doctoral Student Program{% endif %} <a href="https://gs.fudan.edu.cn/_upload/article/files/d4/42/6cf14351450cbbe7260526a9ec2d/e6439aec-45d9-465d-a53b-f6f3e826cd0e.pdf#page=17">{% if zh %}项目介绍{% else %}Program{% endif %} ↗</a></span> <span class="muted years">{% if zh %}第五期{% else %}Cohort 5{% endif %}</span></li>
+      <li><span>{% if zh %}上海市优秀毕业生{% else %}Shanghai Outstanding Graduate{% endif %} <a href="https://xxgk.fudan.edu.cn/11/26/c5212a725286/page.htm">{% if zh %}推荐公示{% else %}Nomination list{% endif %} ↗</a></span> <time>2025</time></li>
+      <li><span>{% if zh %}本科生国家奖学金{% else %}National Scholarship for Undergraduates{% endif %} </span>
+        <span class="years"><a href="https://hudong.moe.gov.cn/srcsite/A05/s7505/202401/t20240117_1100766.html">2023 ↗</a> <a href="https://hudong.moe.gov.cn/srcsite/A05/s7505/202412/t20241230_1172663.html">2024 ↗</a></span></li>
+    </ul>
+    <h3 class="challenge-heading">{% if zh %}MICCAI 挑战赛{% else %}MICCAI Challenges{% endif %}</h3>
+    <ul>
+      <li><span><b>{% if zh %}亚军{% else %}Runner-up{% endif %}</b> · {% if zh %}二尖瓣解剖分析挑战赛（MVAA）{% else %}Mitral Valve Anatomy Analysis (MVAA){% endif %}</span> <time>2026</time></li>
+      <li><span><b>{% if zh %}冠军{% else %}Champion{% endif %}</b> · {% if zh %}产时超声挑战赛（IUGC）{% else %}Intrapartum Ultrasound Grand Challenge (IUGC){% endif %}</span> <time>2025</time></li>
+      <li><span><b>{% if zh %}总排名第 4{% else %}4th overall{% endif %}</b> · {% if zh %}通用超声图像挑战赛（UUSIC25）{% else %}Universal Ultrasound Image Challenge (UUSIC25){% endif %} <a href="https://github.com/uusic2025/challenge#finalist-technical-reports">{% if zh %}最终排名{% else %}Final standings{% endif %} ↗</a></span> <time>2025</time></li>
+    </ul>
+  </section>
+{% endunless %}
+  <section id="publications">
+    {% if page.papers_only %}<h1>Publications</h1>{% else %}<h2>{% if zh %}发表论文{% else %}Publications{% endif %}</h2>{% endif %}
+    <p class="scholar"><a href="{{ site.author.googlescholar | escape }}">Google Scholar ↗</a></p>
+    {% assign by_date = site.publications | sort: 'date' | reverse %}
+    {% assign positions = by_date | map: 'author_position' | compact | uniq | sort %}
+    {% assign papers = '' | split: ',' %}
+    {% for position in positions %}
+      {% assign group = by_date | where: 'author_position', position %}
+      {% assign papers = papers | concat: group %}
+    {% endfor %}
+    {% assign contributions = by_date | where_exp: 'item', 'item.author_position == nil' %}
+    {% assign papers = papers | concat: contributions %}
+    {% for paper in papers %}
+    <article class="paper" id="{{ paper.slug }}">
+      <strong>{{ paper.venue }} {{ paper.date | date: '%Y' }}</strong>
+      <div>
+        <h3><a href="{{ paper.link_url }}">{{ paper.title }}</a></h3>
+        {% assign authors = paper.authors | split: ', ' %}
+        {% assign co_first_count = paper.co_first_count | default: 0 %}
+        <p class="muted authors">
+          {%- for author in authors -%}
+            {% if author == 'Bowen Guo' %}<b>{{ author }}</b>{% else %}{{ author | escape }}{% endif -%}
+            {% if forloop.index <= co_first_count %}<sup>*</sup>{% endif -%}
+            {% unless forloop.last %}, {% endunless %}
+          {%- endfor -%}
+        </p>
+        <div class="links">
+          <a href="{{ paper.link_url }}">{% if paper.preprint %}{% if zh %}预印本{% else %}Preprint{% endif %}{% elsif zh %}论文主页{% else %}Paper{% endif %} ↗</a>
+          {% if paper.paperurl %}<a href="{{ paper.paperurl }}">PDF ↗</a>{% endif %}
+          {% if paper.index_url %}<a href="{{ paper.index_url }}">{{ paper.index_label }} &#8599;</a>{% endif %}
+          {% if paper.code_url %}<a href="{{ paper.code_url }}">{% if zh %}代码{% else %}Code{% endif %} ↗</a>{% endif %}
+        </div>
+      </div>
+    </article>
+    {% endfor %}
+  </section>
+</main>
+<footer>
+  <img src="/images/pig.png" width="56" height="56" alt="">
+  <blockquote>{% if zh %}每一个不曾起舞的日子都是对生命的辜负。{% else %}Every day we do not dance is a day lost to life.{% endif %}</blockquote>
+  <p>— {% if zh %}弗里德里希·威廉·尼采{% else %}Friedrich Wilhelm Nietzsche{% endif %}</p>
+</footer>
+{% unless page.papers_only %}
+<script>
+  const email = document.getElementById('email');
+  email.addEventListener('click', () => {
+    const link = document.createElement('a');
+    const address = ['0970enobg', 'moc.liamg'].map(part => [...part].reverse().join('')).join('@');
+    link.href = 'mailto:' + address;
+    link.textContent = address;
+    email.replaceWith(link);
+    link.focus();
+  });
+  const language = document.querySelector('.language');
+  language.addEventListener('click', () => { language.hash = location.hash; });
+</script>
+{% endunless %}
+</body>
+</html>

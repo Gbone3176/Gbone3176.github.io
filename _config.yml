@@ -21,18 +21,18 @@ repository               : "gbone3176/gbone3176.github.io"
 #               Additional customization can be done by editing /_includes/author-profile.html
 author:
   # Biographic information
-  avatar           : "profile.png"
+  avatar           : "bowen.jpg"
   name             : "Bowen Guo"
   pronouns         : # example: "she/her"  
   bio              : "Stay Foolish, Stay Hungry"
   location         : "Shanghai, China"
   employer         : "Fudan University"
 #  uri              : "https://www.fudan.edu.cn/"
-  email            : "gbone0790@gmail.com"
+  email            :
 
   # Academic websites
   arxiv            : "Gbone3176"
-  googlescholar    : #"https://scholar.google.com/citations?user=PS_CX0AAAAAJ"
+  googlescholar    : "https://scholar.google.com/citations?user=mF6OVdMAAAAJ&hl=en"
   impactstory      : # URL
   orcid            : #"http://orcid.org/yourorcidurl"
   semantic         : # URL
